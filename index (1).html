@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OASIS — Curated for the home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Tandai JS aktif sebelum render, agar tidak ada kedipan -->
+  <script>
+    document.documentElement.classList.add("js");
+
+    // Jangan pulihkan posisi scroll lama; selalu mulai dari atas
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    // Hapus hash (#kontak, dll.) agar browser tidak melompat ke bagian itu
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+
+    // Tanpa smooth saat posisi awal diatur, supaya tidak terlihat "meluncur"
+    const resetTop = () => {
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      document.documentElement.style.scrollBehavior = "";
+    };
+    window.addEventListener("load", resetTop);
+    window.addEventListener("pageshow", (e) => { if (e.persisted) resetTop(); });
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="#" class="logo">OASIS</a>
+      <nav class="nav" aria-label="Utama">
+        <a href="#">Home</a>
+        <a href="#cerita">Stories</a>
+        <a href="#kontak">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-btn" aria-label="Cari">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Keranjang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+
+        <div class="hero-intro">
+          <h1 class="reveal">Curated for the home.</h1>
+          <p class="reveal" style="--delay:.1s">A thoughtful selection of everyday essentials, hand-crafted from natural materials to bring peace and utility to your spaces.</p>
+        </div>
+
+        <div class="collection">
+          <a href="#" class="card card--1 reveal" style="--delay:.15s">
+            <div class="card-media"><img src="images/ceramics.jpg" alt="Keramik buatan tangan di rak kayu"></div>
+            <h2 class="card-title">01 / Handcrafted Ceramics</h2>
+            <span class="card-link">Explore the collection <span>→</span></span>
+          </a>
+
+          <a href="#" class="card card--2 reveal" style="--delay:.25s">
+            <div class="card-media"><img src="images/textiles.jpg" alt="Kain linen dan tas anyaman"></div>
+            <h2 class="card-title">02 / Natural Textiles</h2>
+            <span class="card-link">View all <span>→</span></span>
+          </a>
+
+          <a href="#" class="card card--3 reveal" style="--delay:.35s">
+            <div class="card-media"><img src="images/wellness.jpg" alt="Botol kaca cokelat dan dupa"></div>
+            <h2 class="card-title">03 / Ritual &amp; Wellness</h2>
+            <span class="card-link">Discover <span>→</span></span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bagian tambahan agar halaman bisa digulir -->
+    <section class="story" id="cerita">
+      <div class="container story-inner">
+        <h2 class="reveal">Made slowly, made to last.</h2>
+        <p class="reveal" style="--delay:.1s">Setiap produk dipilih langsung dari pengrajin kecil yang bekerja dengan tanah liat, linen, dan kayu dari sumber setempat.</p>
+        <ul class="values">
+          <li class="reveal"><strong>Bahan alami</strong>Tanpa pewarna sintetis.</li>
+          <li class="reveal" style="--delay:.1s"><strong>Dibuat tangan</strong>Tiap potong sedikit berbeda.</li>
+          <li class="reveal" style="--delay:.2s"><strong>Tahan lama</strong>Dirancang untuk dipakai bertahun-tahun.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="container footer-inner">
+      <span class="reveal">© 2026 OASIS</span>
+      <div class="footer-links reveal" style="--delay:.1s">
+        <a href="#">Instagram</a>
+        <a href="#">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Munculkan elemen hanya saat masuk layar; sekali saja
+    const items = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
